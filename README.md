@@ -1,49 +1,49 @@
 # Peripapillary-Atrophy
 Direction Aware Hybrid Attention for Peripapillary Atrophy Detection
-#Dependencies & Requirements:
+# Dependencies & Requirements:
 - Python >= 3.8
 - torch >= 1.12
 - torchvision >= 0.13
 - scikit-learn, seaborn, matplotlib, numpy
-#Model Implementations
+# Model Implementations
 SelfAdaptiveAttention (model.py)
 
-  Combines channel and spatial attention:
+Combines channel and spatial attention:
+
+Module 1: CrossChannelAttention, EfficientChannelAttention
+
+Module 2: CrossSpatialAttention, SpatialAttention
+
+Gates between channel and spatial features for adaptive combination.
+
+DenseNet121Attention
+Extends pretrained DenseNet121 (torchvision), appends self-adaptive attention before classification head.
+
+Attention Modules
+CrossChannelAttention & EfficientChannelAttention (ccic.py)
+Emphasize important channels via learned convolutional and normalization operations.
+
+Efficient variant uses adaptive kernel sizing.
+
+CrossSpatialAttention & SpatialAttention (sfdcm.py)
+Focuses on significant spatial regions using convolutional, pooling, and normalization.
   
-  Module 1: CrossChannelAttention, EfficientChannelAttention
-  
-  Module 2: CrossSpatialAttention, SpatialAttention
-  
-  Gates between channel and spatial features for adaptive combination.
-  
-  DenseNet121Attention
-  Extends pretrained DenseNet121 (torchvision), appends self-adaptive attention before classification head.
-  
-  Attention Modules
-  CrossChannelAttention & EfficientChannelAttention (ccic.py)
-  Emphasize important channels via learned convolutional and normalization operations.
-  
-  Efficient variant uses adaptive kernel sizing.
-  
-  CrossSpatialAttention & SpatialAttention (sfdcm.py)
-  Focuses on significant spatial regions using convolutional, pooling, and normalization.
-  
-Training (training.py)
+# Training (training.py)
 Basic usage to launch training:
 
-  from training import train_model
-  from model import DenseNet121Attention
+from training import train_model
+from model import DenseNet121Attention
   
-  # Setup model, loaders, criterion, optimizer, device
+  #Setup model, loaders, criterion, optimizer, device
   model = DenseNet121Attention(num_classes)
   train_model(model, train_loader, val_loader, criterion, optimizer, device, num_epochs=100)
 
-Evaluation & Visualization (test.py)
+# Evaluation & Visualization (test.py)
 Generate metrics and plots:
 
-  from test import evaluate_model
-  
-  evaluate_model(model, test_loader, device, class_names)
+from test import evaluate_model
+
+evaluate_model(model, test_loader, device, class_names)
 
 Produces:
 
@@ -55,7 +55,7 @@ ROC curve (matplotlib)
 
 Saves results to JSON (for later use/citation)
 
-#Usage Instructions
+# Usage Instructions
 Download/clone repository and ensure all dependencies are installed.
 
 Prepare your data in PyTorch DataLoader format.

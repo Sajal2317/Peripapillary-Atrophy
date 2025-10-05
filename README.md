@@ -10,9 +10,9 @@ SelfAdaptiveAttention (model.py)
 
 Combines channel and spatial attention:
 
-Module 1: CrossChannelAttention, EfficientChannelAttention
+Module 1 (Channel Interaction and Cross-Correlation): Channel Interaction Block, Cross Correlation Block
 
-Module 2: CrossSpatialAttention, SpatialAttention
+Module 2 (Spatial Focus Directional Cross-Axial Mapping): Direction Cross-axial Mapping Block, Spatial Focus Block
 
 Gates between channel and spatial features for adaptive combination.
 
@@ -20,12 +20,12 @@ DenseNet121Attention
 Extends pretrained DenseNet121 (torchvision), appends self-adaptive attention before classification head.
 
 Attention Modules
-CrossChannelAttention & EfficientChannelAttention (ccic.py)
+Channel Interaction Block, Cross Correlation Block(ccic.py)
 Emphasize important channels via learned convolutional and normalization operations.
 
 Efficient variant uses adaptive kernel sizing.
 
-CrossSpatialAttention & SpatialAttention (sfdcm.py)
+Direction Cross-axial Mapping Block, Spatial Focus Block (sfdcm.py)
 Focuses on significant spatial regions using convolutional, pooling, and normalization.
   
 # Training (training.py)
